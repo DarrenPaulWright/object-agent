@@ -36,7 +36,7 @@ const intersectionObjects = <Type extends object>(args: Array<Type>): Type => {
 		// eslint-disable-next-line @typescript-eslint/no-use-before-define,@typescript-eslint/no-unsafe-type-assertion
 		const diff = intersectionValues(pull(args, key as unknown as PathOf<Type>));
 
-		if (!isEmpty(diff) || diff === null) {
+		if (diff !== undefined && (!(isArray(diff) || isObject(diff)) || !isEmpty(diff))) {
 			// @ts-expect-error unknown
 			set(output, key, diff);
 		}
