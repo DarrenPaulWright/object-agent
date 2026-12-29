@@ -216,4 +216,78 @@ describe('intersection', () => {
 
 		assert.equal(intersection(firstObject, secondObject), diffedObject);
 	});
+
+	it('should return matching integer, float, boolean, empty string, date, and regexp values', () => {
+		const date = new Date('2020/01/02');
+		const regex = /abc/u;
+		const firstObject = {
+			zero: 0,
+			positive: 42,
+			negative: -7,
+			float: 3.14,
+			diffNumber: 1,
+			boolTrue: true,
+			boolFalse: false,
+			emptyString: '',
+			date,
+			regex,
+			nested: {
+				count: 10,
+				zero: 0,
+				diff: 2
+			}
+		};
+
+		const secondObject = {
+			zero: 0,
+			positive: 42,
+			negative: -7,
+			float: 3.14,
+			diffNumber: 9,
+			boolTrue: true,
+			boolFalse: false,
+			emptyString: '',
+			date: new Date('2020/01/02'),
+			regex: /abc/u,
+			nested: {
+				count: 10,
+				zero: 0,
+				diff: 3
+			}
+		};
+
+		assert.equal(intersection(firstObject, secondObject), {
+			zero: 0,
+			positive: 42,
+			negative: -7,
+			float: 3.14,
+			boolTrue: true,
+			boolFalse: false,
+			emptyString: '',
+			date: new Date('2020/01/02'),
+			regex: /abc/u,
+			nested: {
+				count: 10,
+				zero: 0
+			}
+		});
+	});
+
+	it('should omit empty objects and empty arrays when intersecting objects', () => {
+		const firstObject = {
+			emptyObj: {},
+			emptyArr: [],
+			num: 5
+		};
+
+		const secondObject = {
+			emptyObj: {},
+			emptyArr: [],
+			num: 5
+		};
+
+		assert.equal(intersection(firstObject, secondObject), {
+			num: 5
+		});
+	});
 });
